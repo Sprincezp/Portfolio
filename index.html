@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Prince — Designing Beyond the Ordinary</title>
+<meta name="description" content="Prince is an independent creative technologist shaping brand identity, motion design, digital experiences and automation for founders and modern businesses.">
+<meta property="og:title" content="Prince — Designing Beyond the Ordinary">
+<meta property="og:description" content="Creative direction, visual storytelling and immersive digital experiences — built with imagination and code.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<script>if(localStorage.getItem('prince-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Prince","jobTitle":"Creative Technologist","email":"sprincezp7@gmail.com","url":"https://sprincezp.github.io/Portfolio/"}
+</script>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <span class="ld-label">Prince / Studio</span>
+  <span class="ld-num" id="ldNum">00</span>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+</div>
+
+<!-- NAV -->
+<header class="site-nav">
+  <a href="#hero" class="brand"><span class="mark"></span> PRINCE™</a>
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Capabilities</a>
+    <a href="#work">Work</a>
+    <a href="#logos">Identity</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch between day and night theme" title="Toggle day / night theme">
+      <span class="knob">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div id="mobileNav">
+  <button class="close-m" id="closeMobile">CLOSE ✕</button>
+  <a href="#about" class="mlink">About</a>
+  <a href="#skills" class="mlink">Capabilities</a>
+  <a href="#work" class="mlink">Work</a>
+  <a href="#logos" class="mlink">Identity</a>
+  <a href="#services" class="mlink">Services</a>
+  <a href="#contact" class="mlink">Contact</a>
+  <div style="margin-top:28px; display:flex; align-items:center; gap:12px;">
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Switch between day and night theme">
+      <span class="knob">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+    </button>
+    <span class="toggle-label" style="font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;">Day / Night</span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div id="hero-canvas-wrap">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-top-row">
+      <span class="eyebrow">Creative Technologist — est. remote</span>
+      <span class="eyebrow" style="justify-content:flex-end;">Design · Build · Automate</span>
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="line"><span>I make digital</span></span>
+      <span class="line"><span>things feel <em>different.</em></span></span>
+    </h1>
+
+    <div class="hero-sub">
+      <p>Creative direction, visual storytelling and immersive digital experiences — built with imagination and code.</p>
+      <div class="hero-meta">
+        <div><b>50+</b>Projects</div>
+        <div><b>30+</b>Clients</div>
+        <div><b>4</b>Disciplines</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><div class="wire"><i></i></div> Scroll</div>
+  <div class="hero-phase-label"><span class="ph-idx" id="phaseIdx">01</span> / <span id="phaseName">BRAND</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-row">
+    <div class="marquee-track" id="marqueeTrack">
+      <span><i></i>Branding</span>
+      <span><i></i>UI / UX</span>
+      <span><i></i>Video Editing</span>
+      <span><i></i>Motion Graphics</span>
+      <span><i></i>Web Experiences</span>
+      <span><i></i>AI Automation</span>
+      <span><i></i>Prompt Engineering</span>
+      <span><i></i>Branding</span>
+      <span><i></i>UI / UX</span>
+      <span><i></i>Video Editing</span>
+      <span><i></i>Motion Graphics</span>
+      <span><i></i>Web Experiences</span>
+      <span><i></i>AI Automation</span>
+      <span><i></i>Prompt Engineering</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="about-portrait reveal-up">
+        <div class="frame"><img src="assets/images/portrait.png" alt="Portrait of Prince, creative technologist" loading="lazy"></div>
+        <div class="tag">01 / The mind behind the pixels — design, code and motion in one practice.</div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow reveal-up">About</span>
+        <h2 class="reveal-up" style="font-size:clamp(28px,4vw,46px); margin:18px 0 26px; max-width:16ch;">Creative taste, technical depth, business clarity.</h2>
+        <p class="reveal-up">I work where visual quality and execution quality meet. The goal is not to make something that only looks impressive in a screenshot — it's to build a digital presence that feels premium, communicates fast, and works hard in the real world.</p>
+        <p class="reveal-up">That means sharper branding, cleaner interfaces, stronger content support, and smarter automation behind the scenes. Instead of disconnected deliverables, I build systems that make the whole business feel more refined.</p>
+        <div class="statline reveal-up">“I shape the first impression, the user journey, and the system behind it — so the business feels more expensive and runs with less friction.”</div>
+
+        <div class="about-pillars reveal-up">
+          <div><span class="num">01</span><h4>Design Sense</h4><p>Visual direction that feels current, premium and intentional — never template-made.</p></div>
+          <div><span class="num">02</span><h4>Build Precision</h4><p>Interfaces and flows built with enough technical care to feel smooth and reliable.</p></div>
+          <div><span class="num">03</span><h4>System Thinking</h4><p>Automation and structure that reduce repetitive work and keep output consistent.</p></div>
+        </div>
+
+        <div class="about-stats reveal-up">
+          <div><b>5+</b><span>Years in craft</span></div>
+          <div><b>50+</b><span>Projects delivered</span></div>
+          <div><b>30+</b><span>Happy clients</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="about-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 6" style="color:var(--line-strong)"/>
+    <path id="aboutOrbit" d="M100 20 A80 80 0 1 1 99.9 20" stroke="var(--orange)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  </svg>
+</section>
+
+<div class="wrap"><div class="hline"></div></div>
+
+<!-- ============ CAPABILITIES ============ -->
+<section id="skills" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal-up">
+      <h2>Multidisciplinary <br>by design.</h2>
+      <p class="lede">A single practice across identity, motion, digital builds and automation — so nothing gets lost between handoffs.</p>
+    </div>
+
+    <div class="cap-list">
+      <div class="cap-item reveal-up" data-cap="design">
+        <span class="idx">01</span>
+        <h3><svg class="ic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4C13 4 4 13 4 24s9 20 20 20c3 0 5-2 5-5 0-1.4-.6-2.6-1.5-3.5-.9-.9-1.5-2.1-1.5-3.5 0-3 2-5 5-5h4c6 0 9-4 9-9C44 10 35 4 24 4Z" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="22" r="3" fill="currentColor"/><circle cx="22" cy="14" r="3" fill="currentColor"/><circle cx="32" cy="16" r="3" fill="currentColor"/><circle cx="36" cy="26" r="3" fill="currentColor"/></svg> Brand &amp; Design</h3>
+        <div class="tags"><span>Logo</span><span>Branding</span><span>UI/UX</span><span>Thumbnails</span><span>Posters</span><span>Social Systems</span></div>
+      </div>
+
+      <div class="cap-item reveal-up" data-cap="video">
+        <span class="idx">02</span>
+        <h3><svg class="ic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="12" width="26" height="24" rx="2" stroke="currentColor" stroke-width="2"/><path d="M31 20l12-7v22l-12-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Video &amp; Motion</h3>
+        <div class="tags"><span>Editing</span><span>Reels</span><span>Color Grade</span><span>VFX</span><span>Motion Graphics</span><span>Storytelling</span></div>
+      </div>
+
+      <div class="cap-item reveal-up" data-cap="web">
+        <span class="idx">03</span>
+        <h3><svg class="ic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="8" width="38" height="32" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 16h38" stroke="currentColor" stroke-width="2"/><path d="M14 25l-5 5 5 5M24 25l5 5-5 5M20 36l4-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Web &amp; Product</h3>
+        <div class="tags"><span>Landing Pages</span><span>Web Apps</span><span>React</span><span>E-commerce</span><span>API</span><span>Mobile</span></div>
+      </div>
+
+      <div class="cap-item reveal-up" data-cap="ai">
+        <span class="idx">04</span>
+        <h3><svg class="ic" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> AI &amp; Automation</h3>
+        <div class="tags"><span>Workflows</span><span>AI Agents</span><span>No-Code</span><span>Prompting</span><span>Data Pipelines</span></div>
+      </div>
+    </div>
+
+    <div class="hline" style="margin:48px 0 32px;"></div>
+    <p class="eyebrow" style="margin-bottom:22px;">Tools of the trade</p>
+    <div style="display:flex; flex-wrap:wrap; gap:14px;">
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">Figma</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">Photoshop</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">After Effects</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">Premiere Pro</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">VS Code</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">OpenAI</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">Notion</span>
+      <span class="num" style="border:1px solid var(--line-strong); padding:8px 16px; border-radius:30px; font-size:12px;">Zapier</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal-up">
+      <h2>Work that solves a <br>business problem.</h2>
+      <p class="lede">Each project shows the challenge, the approach, and the result — the value behind the visuals.</p>
+    </div>
+
+    <div class="work-item reveal-up">
+      <div class="work-visual"><span class="wn">Audio Brand</span><img src="assets/images/project-audifye.png" alt="AUDIFYE landing page screenshot" loading="lazy"></div>
+      <div class="work-copy">
+        <span class="work-num">01</span>
+        <h3>AUDIFYE — Audio brand landing page</h3>
+        <div class="wmeta"><span>HTML/CSS/JS</span><span>Tailwind</span></div>
+        <div class="journey">
+          <span class="j-fill"></span>
+          <div class="journey-step"><span class="jn">The Brief</span><p>Premium audio brand needed a high-converting product page with 3D elements and a modern aesthetic.</p></div>
+          <div class="journey-step"><span class="jn">The Craft</span><p>A fully animated landing page with 3D product showcase, orbiting animation and scroll-triggered reveals.</p></div>
+          <div class="journey-step"><span class="jn">The Outcome</span><p>Smooth 60fps motion, fully responsive, premium feel matching the product's positioning.</p></div>
+        </div>
+        <a class="vlink" href="https://sprincezp.github.io/AUDIFYE/" target="_blank" rel="noopener noreferrer">View live <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="work-item reveal-up">
+      <div class="work-visual"><span class="wn">Luxury E-commerce</span><img src="assets/images/project-jewellery.png" alt="Jewellery store landing page screenshot" loading="lazy"></div>
+      <div class="work-copy">
+        <span class="work-num">02</span>
+        <h3>Jewellery — Luxury ecommerce store</h3>
+        <div class="wmeta"><span>HTML</span><span>Tailwind</span><span>GSAP</span></div>
+        <div class="journey">
+          <span class="j-fill"></span>
+          <div class="journey-step"><span class="jn">The Brief</span><p>Jewellery brand needed an elegant, premium page that conveys luxury and trust.</p></div>
+          <div class="journey-step"><span class="jn">The Craft</span><p>A sophisticated dark theme with gold accents, product showcases and trust-building elements.</p></div>
+          <div class="journey-step"><span class="jn">The Outcome</span><p>A conversion-focused design that showcases products while keeping a premium brand feel.</p></div>
+        </div>
+        <a class="vlink" href="https://sprincezp.github.io/Jewellery/" target="_blank" rel="noopener noreferrer">View live <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="work-item reveal-up">
+      <div class="work-visual"><span class="wn">Fashion</span><img src="assets/images/project-kurtaroyal.png" alt="Kurtaroyal fashion store landing page screenshot" loading="lazy"></div>
+      <div class="work-copy">
+        <span class="work-num">03</span>
+        <h3>Kurtaroyal — Traditional fashion store</h3>
+        <div class="wmeta"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <div class="journey">
+          <span class="j-fill"></span>
+          <div class="journey-step"><span class="jn">The Brief</span><p>Traditional wear brand needed a modern yet culturally rooted ecommerce page.</p></div>
+          <div class="journey-step"><span class="jn">The Craft</span><p>A fusion of traditional aesthetics with modern web design — hero, collections, festival motifs.</p></div>
+          <div class="journey-step"><span class="jn">The Outcome</span><p>A culturally resonant yet globally appealing design for contemporary traditional wear.</p></div>
+        </div>
+        <a class="vlink" href="https://sprincezp.github.io/kurtaroyal/" target="_blank" rel="noopener noreferrer">View live <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO / IDENTITY ============ -->
+<section id="logos" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal-up">
+      <h2>Brand &amp; <br>logo identity.</h2>
+      <p class="lede">Custom marks drawn for the business they represent — not stock symbols with a new color.</p>
+    </div>
+
+    <div class="logo-meta-row reveal-up"><span class="lm-count">08 disciplines, one hand</span><span class="lm-rule"></span></div>
+
+    <div class="logo-grid reveal-up">
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><path d="M24 6l6 12 13 2-9.5 9 2 13L24 36l-11.5 6 2-13L5 20l13-2 6-12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl">Brand Identity</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.6"/><path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="1.2"/></svg><span class="lbl">Logo Mark</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><path d="M12 30c4-10 8-16 12-16s8 6 12 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="30" r="4" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Audio Brand</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><path d="M24 6L34 18H14L24 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 18l10 24 10-24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl">Jewellery</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><path d="M14 8v8M34 8v8M10 16h28l-3 24H13L10 16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl">Fashion</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><path d="M24 6c6 4 6 10 0 14-6-4-6-10 0-14Z" stroke="currentColor" stroke-width="1.6"/><path d="M24 20v22" stroke="currentColor" stroke-width="1.6"/><path d="M16 30c3 4 13 4 16 0" stroke="currentColor" stroke-width="1.2"/></svg><span class="lbl">Wellness</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><path d="M16 14l-10 10 10 10M32 14l10 10-10 10M28 10l-8 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Tech / SaaS</span></div>
+      <div class="logo-cell"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M24 4v8M24 36v8M44 24h-8M12 24H4M37 11l-6 6M17 31l-6 6M37 37l-6-6M17 17l-6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="lbl">AI / Tech</span></div>
+    </div>
+
+    <div style="margin-top:40px;">
+      <a href="#contact" class="vlink" style="font-family:var(--mono); font-size:13px; display:inline-flex; gap:10px; align-items:center; border-bottom:1px solid var(--orange); padding-bottom:4px;">Request a custom mark <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal-up">
+      <h2>What I <br>deliver.</h2>
+      <p class="lede">Not deliverables — outcomes. Every engagement is built for measurable business impact.</p>
+    </div>
+
+    <div class="service-row reveal-up">
+      <span class="num">01</span>
+      <h3>Brand Identity Design</h3>
+      <p>Complete visual systems — logo, typography, color science and guidelines that make a brand instantly recognizable.</p>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="service-row reveal-up">
+      <span class="num">02</span>
+      <h3>Social Content Systems</h3>
+      <p>Structured content systems with templates, batch workflows and repurposing pipelines that keep a feed consistent.</p>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="service-row reveal-up">
+      <span class="num">03</span>
+      <h3>Video &amp; Content Production</h3>
+      <p>Cinematic edits, scroll-stopping reels and YouTube production, with motion graphics that elevate every frame.</p>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="service-row reveal-up">
+      <span class="num">04</span>
+      <h3>Web Experience Design</h3>
+      <p>Custom, conversion-focused websites and landing pages — fast, responsive, designed to look worth 10x more.</p>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="service-row reveal-up">
+      <span class="num">05</span>
+      <h3>AI Automation for Business</h3>
+      <p>Custom workflows, content pipelines and intelligent systems that remove repetitive work and free up growth time.</p>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal-up">
+      <h2>From idea to <br>experience.</h2>
+      <p class="lede">A tight, visible process — so it's always clear what's happening and what's next.</p>
+    </div>
+
+    <div class="proc-wrap reveal-up">
+      <svg class="proc-path" viewBox="0 0 1000 60" preserveAspectRatio="none">
+        <path id="procLine" d="M20 30 H980" stroke="var(--line-strong)" stroke-width="1" fill="none"/>
+        <path id="procLineFill" d="M20 30 H980" stroke="var(--orange)" stroke-width="2" fill="none" stroke-dasharray="960" stroke-dashoffset="960"/>
+        <circle cx="20" cy="30" r="5" fill="var(--paper)"/>
+        <circle cx="260" cy="30" r="5" fill="var(--paper)"/>
+        <circle cx="500" cy="30" r="5" fill="var(--paper)"/>
+        <circle cx="740" cy="30" r="5" fill="var(--paper)"/>
+        <circle cx="980" cy="30" r="5" fill="var(--paper)"/>
+      </svg>
+      <div class="proc-steps">
+        <div><span class="pnum">01</span><h4>Discover</h4><p>Understand the business, the audience and the real problem to solve.</p></div>
+        <div><span class="pnum">02</span><h4>Concept</h4><p>Direction, mood and system — the shape the work is going to take.</p></div>
+        <div><span class="pnum">03</span><h4>Design</h4><p>Visual and interaction design, refined against real content.</p></div>
+        <div><span class="pnum">04</span><h4>Build</h4><p>Development, motion and systems wired up and tested.</p></div>
+        <div><span class="pnum">05</span><h4>Launch</h4><p>Ship, measure and iterate with the business goal in view.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap" style="position:relative; z-index:2;">
+    <span class="eyebrow reveal-up">Start a conversation</span>
+    <h2 class="contact-huge reveal-up">Have something <em>interesting</em> in mind?</h2>
+    <div class="contact-row reveal-up">
+      <a class="contact-email" id="contactEmail" href="mailto:sprincezp7@gmail.com?subject=Project%20Inquiry&body=Hi%20Prince%2C%0A%0AProject%20type%3A%0ABusiness%3A%0AGoal%3A%0ATimeline%3A%0ABudget%20range%3A%0A%0AThanks.">
+        sprincezp7@gmail.com
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="contact-links">
+        <a href="https://sprincezp.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Original Site</a>
+        <a href="https://github.com/Sprincezp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <svg class="contact-svg" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="160" stroke="var(--line-strong)" stroke-width="1"/>
+    <circle cx="200" cy="200" r="110" stroke="var(--line-strong)" stroke-width="1"/>
+    <path id="contactOrbit" d="M200 40 a160 160 0 1 1 -0.1 0" stroke="var(--orange)" stroke-width="1.6" fill="none"/>
+    <circle cx="200" cy="40" r="5" fill="var(--orange)"/>
+  </svg>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; <span id="year"></span> Prince — Designed &amp; built with precision.</span>
+  <a href="#hero">Back to top ↑</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
