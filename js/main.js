@@ -86,9 +86,7 @@ async function initSequence(){
   await Promise.all(priority.map(loadFrame));
   drawFrame(0);
 
-  const pct = Math.round((loadedCount / 40) * 100);
-  ldNum.textContent = String(Math.min(99, pct)).padStart(2,'0');
-  ldBar.style.width = Math.min(100, pct) + '%';
+  introProgress(loadedCount / 20);
 
   let i = 6;
   function loadBatch(){
@@ -96,24 +94,14 @@ async function initSequence(){
     const jobs = [];
     for(; i < batchEnd; i++) jobs.push(loadFrame(i));
     Promise.all(jobs).then(() => {
-      const p = Math.round((loadedCount / TOTAL_FRAMES) * 100);
-      if(!loader.classList.contains('done')){
-        ldNum.textContent = String(Math.min(99,p)).padStart(2,'0');
-        ldBar.style.width = Math.min(100,p) + '%';
-      }
+      introProgress(loadedCount / 20);
       if(i < TOTAL_FRAMES) (window.requestIdleCallback ? requestIdleCallback(loadBatch) : setTimeout(loadBatch, 50));
     });
   }
   loadBatch();
 
-  const ready = () => {
-    ldNum.textContent = '00';
-    gsap.to(loader, {
-      opacity: 0, duration: .6, ease:'power2.out', delay:.15,
-      onComplete: () => { loader.classList.add('done'); loader.style.display='none'; playIntro(); }
-    });
-  };
-  const watchdog = setTimeout(ready, 2400);
+  const ready = () => introFinish();
+  const watchdog = setTimeout(ready, 4500);
   const check = setInterval(() => {
     if(loadedCount >= 20){ clearInterval(check); clearTimeout(watchdog); ready(); }
   }, 100);
@@ -136,6 +124,60 @@ async function initSequence(){
 
   window.addEventListener('resize', () => { resizeCanvas(); drawFrame(seq.frame); });
 }
+
+/* ---------------- Intro: "the coronation" ----------------
+   Gold seam draws -> crest rises out of blur with a shine pass -> PRINCE letters
+   settle -> roles cycle while the counter follows real frame loading ->
+   screen splits open along the seam into the hero. */
+const intro = { shown:0, target:0, minDone:false, loaded:false, finished:false, tl:null };
+function introProgress(r){ intro.target = Math.max(intro.target, Math.min(1, r)); if(r >= 1) intro.loaded = true; }
+function introStart(){
+  if(prefersReduced){ intro.minDone = true; return; }
+  const tl = gsap.timeline({ defaults:{ ease:'power3.out' }, onComplete:() => { intro.minDone = true; introMaybeExit(); } });
+  intro.tl = tl;
+  tl.to('#ldBar', { scaleX:1, duration:1.1, ease:'power4.inOut' })
+    .fromTo('.ld-crest img', { yPercent:110, scale:1.25, filter:'blur(14px) drop-shadow(0 0 0 rgba(0,0,0,0))' },
+      { yPercent:0, scale:1, filter:'blur(0px) drop-shadow(0 0 26px rgba(232,184,80,.35))', duration:1.2, ease:'expo.out' }, '-=.55')
+    .to('.ld-shine', { xPercent:200, duration:1.1, ease:'power2.inOut' }, '-=.55')
+    .fromTo('.ld-word span', { yPercent:105, opacity:0 }, { yPercent:0, opacity:1, duration:.9, stagger:.06, ease:'expo.out' }, '-=1.05')
+    .fromTo('.ld-word', { letterSpacing:'1.1em' }, { letterSpacing: window.innerWidth < 600 ? '.26em' : '.38em', duration:1.4, ease:'expo.out' }, '<')
+    .from('.ld-foot > *', { opacity:0, y:20, duration:.8, stagger:.1 }, '-=1');
+  const roles = gsap.utils.toArray('.ld-roles span');
+  const rtl = gsap.timeline({ repeat:-1, delay:1.2 });
+  roles.forEach((r) => {
+    rtl.fromTo(r, { yPercent:110 }, { yPercent:0, duration:.35, ease:'power3.out' })
+       .to(r, { yPercent:-110, duration:.35, ease:'power3.in' }, '+=.3');
+  });
+  intro.roles = rtl;
+}
+function introTick(){
+  if(intro.finished) return;
+  const goal = intro.loaded ? 1 : intro.target * .99;
+  intro.shown += (goal - intro.shown) * .08;
+  if(goal - intro.shown < .002) intro.shown = goal;
+  if(ldNum) ldNum.textContent = String(Math.round(intro.shown * 100)).padStart(3,'0');
+  if(intro.shown >= 1) introMaybeExit();
+}
+gsap.ticker.add(introTick);
+function introFinish(){ intro.loaded = true; intro.target = 1; introMaybeExit(); }
+function introMaybeExit(){
+  if(intro.finished || !intro.minDone || !intro.loaded || intro.shown < 1) return;
+  intro.finished = true;
+  gsap.ticker.remove(introTick);
+  if(ldNum) ldNum.textContent = '100';
+  const done = () => { if(intro.roles) intro.roles.kill(); loader.classList.add('done'); loader.style.display = 'none'; };
+  if(prefersReduced){ gsap.to(loader, { opacity:0, duration:.4, onComplete:() => { done(); playIntro(); } }); return; }
+  const tl = gsap.timeline({ onComplete:done });
+  tl.to('.ld-stage', { scale:1.08, opacity:0, filter:'blur(8px)', duration:.6, ease:'power2.in' })
+    .to('.ld-foot', { opacity:0, y:20, duration:.4, ease:'power2.in' }, '<')
+    .to('#ldBar', { scaleY:3, opacity:1, duration:.2 }, '-=.15')
+    .to('.ld-top', { yPercent:-100, duration:1.1, ease:'expo.inOut' }, '+=.05')
+    .to('.ld-bot', { yPercent:100, duration:1.1, ease:'expo.inOut' }, '<')
+    .to('.ld-seam', { opacity:0, duration:.5 }, '<.2')
+    .call(playIntro, null, '<.35')
+    .fromTo('#hero-canvas-wrap', { scale:1.18 }, { scale:1, duration:1.6, ease:'expo.out', clearProps:'transform' }, '<');
+}
+introStart();
 
 /* ---------------- Hero intro timeline ---------------- */
 function playIntro(){
