@@ -1,5 +1,5 @@
 /* ============================================================
-   PRINCE — main.js
+   SKYVYON STUDIO — main.js
    Scroll-controlled frame sequence (real rendered 3D brand mark +
    real product footage), GSAP reveals, magnetic hovers, mobile nav.
    No custom cursor, no fake WebGL sketch — every visual is real footage.
@@ -16,14 +16,14 @@ const ldBar = document.getElementById('ldBar');
 
 /* ---------------- Frame sequence ----------------
    Two real rendered/filmed clips stitched into one scroll story:
-   Segment A — "brand"  : 3D chrome logo-mark reveal (120 frames)
+   Segment A — "spark"  : light and liquid opening, crossfading into B (18 frames)
    Segment B — "frame"  : perfume / headphones / watch product shoot (226 frames)
 ------------------------------------------------- */
-const BRAND_FRAMES = 120;
+const BRAND_FRAMES = 18;
 const PRODUCT_FRAMES = 226;
 const TOTAL_FRAMES = BRAND_FRAMES + PRODUCT_FRAMES;
 const framePath = (i) => i < BRAND_FRAMES
-  ? `assets/frames/brand_${String(i+1).padStart(4,'0')}.webp`
+  ? `assets/frames/spark_${String(i+1).padStart(4,'0')}.webp`
   : `assets/frames/frame_${String(i - BRAND_FRAMES + 1).padStart(4,'0')}.webp`;
 
 const canvas = document.getElementById('hero-canvas');
@@ -43,15 +43,19 @@ function drawFrame(index){
   const cw = canvas.width, ch = canvas.height;
   const ir = img.naturalWidth / img.naturalHeight;
   const cr = cw / ch;
-  // Desktop (ir <= cr): true "cover", full-bleed, no letterbox.
-  // Mobile/portrait (ir > cr): scaled down to 65% so the product reads at a
-  // comfortable size instead of an extreme edge-to-edge zoom; the feathered
-  // vignette (see CSS) blends the resulting margin into the backdrop.
-  let dw, dh, dx, dy;
-  if(ir > cr){ dh = ch * 0.55; dw = ch * 0.55 * ir; dx = (cw - dw) / 2; dy = (ch - dh) / 2; }
-  else{ dw = cw; dh = cw / ir; dx = 0; dy = (ch - dh) / 2; }
+  // Landscape screens: full-bleed cover. Portrait: 55% of the height, so the
+  // product reads at a comfortable size, with feathered top and bottom edges.
+  const portrait = cr < 1;
+  const s = portrait ? ch * .55 / img.naturalHeight : Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+  const dw = img.naturalWidth * s, dh = img.naturalHeight * s, dx = (cw - dw) / 2, dy = (ch - dh) / 2;
   ctx.clearRect(0,0,cw,ch);
   ctx.drawImage(img, dx, dy, dw, dh);
+  if(portrait){
+    const g = ctx.createLinearGradient(0, dy, 0, dy + dh);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.22,'#000'); g.addColorStop(.78,'#000'); g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    ctx.globalCompositeOperation = 'source-over';
+  }
 }
 function loadFrame(i){
   return new Promise((resolve) => {
@@ -67,7 +71,7 @@ function loadFrame(i){
 
 /* phase label per frame range */
 const phases = [
-  { name:'BRAND',       from:0,                       to:BRAND_FRAMES-1 },
+  { name:'SPARK',       from:0,                       to:BRAND_FRAMES-1 },
   { name:'PERFUME',     from:BRAND_FRAMES,             to:BRAND_FRAMES+74 },
   { name:'HEADPHONES',  from:BRAND_FRAMES+75,          to:BRAND_FRAMES+149 },
   { name:'WATCH',       from:BRAND_FRAMES+150,         to:BRAND_FRAMES+199 },
@@ -109,7 +113,7 @@ async function initSequence(){
   ScrollTrigger.create({
     trigger: '#hero',
     start: 'top top',
-    end: '+=380%',
+    end: '+=320%',
     scrub: 0.4,
     pin: true,
     onUpdate: (self) => {
@@ -126,7 +130,7 @@ async function initSequence(){
 }
 
 /* ---------------- Intro: "the coronation" ----------------
-   Gold seam draws -> crest rises out of blur with a shine pass -> PRINCE letters
+   Gold seam draws -> crest rises out of blur with a shine pass -> SKYVYON letters
    settle -> roles cycle while the counter follows real frame loading ->
    screen splits open along the seam into the hero. */
 const intro = { shown:0, target:0, minDone:false, loaded:false, finished:false, tl:null };
@@ -299,8 +303,8 @@ function initTheme(){
   const root = document.documentElement;
   const toggleTheme = () => {
     const isLight = root.getAttribute('data-theme') === 'light';
-    if(isLight){ root.removeAttribute('data-theme'); localStorage.setItem('prince-theme','dark'); }
-    else{ root.setAttribute('data-theme','light'); localStorage.setItem('prince-theme','light'); }
+    if(isLight){ root.removeAttribute('data-theme'); localStorage.setItem('skyvyon-theme','dark'); }
+    else{ root.setAttribute('data-theme','light'); localStorage.setItem('skyvyon-theme','light'); }
   };
   ['themeToggle','themeToggleMobile'].forEach((id) => {
     const btn = document.getElementById(id);
@@ -317,7 +321,7 @@ initMagnetic();
 
 /* ---------------- Redesign: dossier, showcase, lab, services, process, finale ---------------- */
 function initRedesign(){
-  /* 01 — carved PRINCE: split into letters, rise in, orange fill scrubs with scroll */
+  /* 01 — carved wordmark: split into letters, rise in, orange fill scrubs with scroll */
   const word = document.querySelector('.carved-word');
   if(word){
     const text = word.textContent;
@@ -465,7 +469,7 @@ function initMotionLayer(){
   heads.forEach((h) => {
     if(h.dataset.splitDone) return;
     h.dataset.splitDone = '1';
-    h.setAttribute('aria-label', h.innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim());
+    if(/^H[1-6]$/.test(h.tagName)) h.setAttribute('aria-label', h.innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim());
     const frag = document.createDocumentFragment();
     [...h.childNodes].forEach((n) => {
       if(n.nodeType === 3){
@@ -518,8 +522,8 @@ function initMotionLayer(){
 
   /* image clip-path reveals */
   gsap.utils.toArray('.lab-item, .bento-card.img-slot, .d-desk, .d-studio').forEach((el) => {
-    gsap.fromTo(el, { clipPath:'inset(100% 0% 0% 0%)' }, {
-      clipPath:'inset(0% 0% 0% 0%)', duration:1.3, ease:'power4.inOut',
+    gsap.fromTo(el, { clipPath:'inset(110% -15% -15% -15%)' }, {
+      clipPath:'inset(-15% -15% -15% -15%)', duration:1.3, clearProps:'clipPath', ease:'power4.inOut',
       scrollTrigger:{ trigger:el, start:'top 88%' }
     });
   });
@@ -559,6 +563,8 @@ function initMotionLayer(){
   });
 }
 initMotionLayer();
+/* paragraphs cannot carry an aria-label, so their split words stay readable */
+document.querySelectorAll('.sc-outro p .w').forEach((w) => w.removeAttribute('aria-hidden'));
 
 /* manifesto banner: scale-settle on scroll + one gold shine pass */
 (function(){

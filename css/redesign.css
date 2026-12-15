@@ -3,7 +3,6 @@
    Concept: "the studio dossier" — tactile collage, carved poster
    type, loud ticker bands, image-led cards. Files 01–08.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&display=swap');
 
 :root{
   --poster:'Anton', 'Impact', 'Arial Narrow', sans-serif;
@@ -49,7 +48,7 @@ html[data-theme="light"] .ticker-band.ticker-black{ background:#111113; }
 /* ============ 01 ABOUT — DOSSIER ============ */
 .dossier{ padding:120px 0 100px; overflow:hidden; }
 .dossier-head{ position:relative; z-index:2; }
-.carved{ margin:14px 0 0; line-height:.8; font-family:var(--poster); font-weight:400; }
+.carved{ margin:40px 0 0; line-height:.8; font-family:var(--poster); font-weight:400; }
 .carved-word{
   display:block; font-size:clamp(96px,24vw,380px); letter-spacing:-.01em;
   color:transparent; -webkit-text-stroke:1.5px rgba(var(--paper-rgb),.55);
@@ -79,7 +78,7 @@ html[data-theme="light"] .ticker-band.ticker-black{ background:#111113; }
 .id-name{ font-family:var(--poster); font-size:clamp(40px,5vw,64px); line-height:1; margin:12px 0 10px; text-transform:uppercase; }
 .d-id dl{ margin:0; display:grid; gap:6px; }
 .d-id dl div{ display:flex; justify-content:space-between; gap:12px; border-top:1px dashed rgba(20,11,6,.35); padding-top:6px; font-size:11px; }
-.d-id dt{ text-transform:uppercase; letter-spacing:.12em; opacity:.7; }
+.d-id dt{ text-transform:uppercase; letter-spacing:.12em; }
 .d-id dd{ margin:0; font-weight:500; text-align:right; }
 .d-id dd.ok::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#0f7a3a; margin-right:6px; animation:pulse-dot 2s infinite; }
 .id-barcode{ height:30px; margin-top:14px; background:repeating-linear-gradient(90deg, var(--char) 0 2px, transparent 2px 4px, var(--char) 4px 5px, transparent 5px 9px, var(--char) 9px 12px, transparent 12px 14px); }
@@ -265,7 +264,7 @@ html[data-theme="light"] .ticker-band.ticker-black{ background:#111113; }
 .svc-list:hover .svc h3{ color:rgba(var(--paper-rgb),.25); }
 .svc-list .svc:hover h3{ color:var(--paper); transform:translateX(24px); }
 .svc:hover p{ color:var(--paper); }
-.svc-float{ position:fixed; left:0; top:0; width:300px; aspect-ratio:4/5; pointer-events:none; z-index:50; border-radius:16px; overflow:hidden; opacity:0; transform:translate(-50%,-50%) scale(.6); background:linear-gradient(160deg,#ff4e1f,#1d1410); box-shadow:0 30px 60px -20px rgba(0,0,0,.6); }
+.svc-float{ position:fixed; left:0; top:0; width:300px; aspect-ratio:4/5; pointer-events:none; z-index:50; border-radius:16px; overflow:hidden; opacity:0; transform:translate(-50%,-50%) scale(.6); background:linear-gradient(160deg,#F15A24,#1d1410); box-shadow:0 30px 60px -20px rgba(0,0,0,.6); }
 .svc-float img{ width:100%; height:100%; object-fit:cover; }
 @media (max-width:860px){
   .svc{ grid-template-columns:1fr; gap:10px; padding:26px 0; }
@@ -326,7 +325,7 @@ html[data-theme="light"] .pcard:nth-child(4){ background:#111113; color:var(--cr
   background:#0e0d0d; color:var(--paper);
 }
 /* light theme: orange used as TEXT on cream needs a deeper tone for AA contrast */
-html[data-theme="light"]{ --orange-ink:#b3330c; }
+html[data-theme="light"]{ --orange-ink:#a32c08; }
 html[data-theme="light"] section:not(#hero):not(#contact):not(.showcase) :is(.eyebrow, .split-head h2 em, .proc-side h2 em, .dossier-kicker em, .dossier-stats b, .svc-n){ color:var(--orange-ink); }
 html[data-theme="light"] section:not(#hero):not(#contact):not(.showcase) .eyebrow::before{ background:var(--orange-ink); }
 html[data-theme="light"] .dossier-stats li{ border-color:var(--orange-ink); }

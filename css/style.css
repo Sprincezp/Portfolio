@@ -1,22 +1,22 @@
 /* ============================================================
-   PRINCE — DESIGNING BEYOND THE ORDINARY
+   SKYVYON STUDIO
    Design system: ink/paper editorial, electric orange signature,
    metallic silver + cobalt accents. Swiss grid x brutalist type.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root{
-  --ink:#0b0b0c;
-  --ink-rgb:11,11,12;
-  --ink-soft:#131315;
-  --paper:#f3efe6;
+  --ink:#111111;
+  --ink-rgb:17,17,17;
+  --ink-soft:#1a1918;
+  --paper:#E9E5DC;
   --paper-dim:#dedad0;
-  --paper-rgb:243,239,230;
-  --orange:#ff4e1f;
+  --paper-rgb:233,229,220;
+  --orange:#F15A24;
   --orange-soft:#ffae8c;
   --silver:#b9bdc4;
   --cobalt:#2e4bff;
+  --lime:#B7FF4A;
   --line:rgba(var(--paper-rgb),0.14);
   --line-strong:rgba(var(--paper-rgb),0.28);
 
@@ -31,9 +31,9 @@
 
 /* ---------- day theme (hero stays cinematic/dark by design) ---------- */
 html[data-theme="light"]{
-  --ink:#f3efe6;
-  --ink-rgb:243,239,230;
-  --ink-soft:#e6e0d2;
+  --ink:#E9E5DC;
+  --ink-rgb:233,229,220;
+  --ink-soft:#dbd6ca;
   --paper:#111113;
   --paper-dim:#3b3b3d;
   --paper-rgb:17,17,19;
@@ -142,7 +142,7 @@ header.site-nav{
   display:flex; flex-direction:column; justify-content:flex-end;
   /* the hero is always a cinematic dark stage over real footage, regardless of
      day/night theme — pin its own text colors so they never go dark-on-dark */
-  --paper:#f3efe6; --paper-rgb:243,239,230; --silver:#b9bdc4; --line:rgba(243,239,230,0.14); --line-strong:rgba(243,239,230,0.28);
+  --paper:#E9E5DC; --paper-rgb:233,229,220; --silver:#b9bdc4; --line:rgba(243,239,230,0.14); --line-strong:rgba(243,239,230,0.28);
 }
 #hero-canvas-wrap{ position:absolute; inset:0; z-index:1; }
 #hero-canvas{
@@ -499,13 +499,13 @@ footer.site-footer a:hover{ color:var(--orange); }
 }
 #mobileNav.open{ transform:translateY(0); }
 #mobileNav a{ font-family:var(--display); font-size:clamp(32px,9vw,64px); font-weight:600; display:block; padding:10px 0; border-bottom:1px solid rgba(0,0,0,.08); }
-#mobileNav .close-m{ position:absolute; top:22px; right:var(--pad); background:none; border:0; font-family:var(--mono); font-size:12px; letter-spacing:.1em; cursor:pointer; }
+#mobileNav .close-m{ color:var(--ink); position:absolute; top:22px; right:var(--pad); background:none; border:0; font-family:var(--mono); font-size:12px; letter-spacing:.1em; cursor:pointer; }
 /* mobileNav is an inverted panel (its own bg/fg swap relative to the main
    page) so the toggle must invert with it, or the knob disappears into its
    own matching background */
 #mobileNav .theme-toggle{ border-color:rgba(var(--ink-rgb),.25); background:rgba(var(--ink-rgb),.06); }
 #mobileNav .theme-toggle .knob{ background:var(--ink); color:var(--paper); }
-#mobileNav .toggle-label{ color:var(--ink); opacity:.55; }
+#mobileNav .toggle-label{ color:var(--ink); opacity:.8; }
 
 /* ---------- reveal utility ---------- */
 .reveal-up{ opacity:0; transform:translateY(34px); }
