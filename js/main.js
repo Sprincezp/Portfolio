@@ -38,8 +38,10 @@ function resizeCanvas(){
   canvas.height = canvas.clientHeight * dpr;
 }
 function drawFrame(index){
-  const img = images[index];
-  if(!img || !img.complete || !img.naturalWidth) return;
+  /* still loading? show the closest earlier frame instead of freezing */
+  let img = null;
+  for(let k = index; k >= 0 && !img; k--){ const f = images[k]; if(f && f.complete && f.naturalWidth) img = f; }
+  if(!img) return;
   const cw = canvas.width, ch = canvas.height;
   const ir = img.naturalWidth / img.naturalHeight;
   const cr = cw / ch;
@@ -62,7 +64,7 @@ function loadFrame(i){
     if(images[i]){ resolve(); return; }
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => { loadedCount++; resolve(); };
+    img.onload = () => { loadedCount++; if(i === 0 || i <= seq.frame) drawFrame(seq.frame); resolve(); };
     img.onerror = () => resolve();
     img.src = framePath(i);
     images[i] = img;
@@ -84,14 +86,12 @@ function phaseForFrame(i){
   return phases.length-1;
 }
 
-async function initSequence(){
+function initSequence(){
   resizeCanvas();
+  /* the intro never waits longer than this, however slow the network is */
+  const ready = () => introFinish();
+  const watchdog = setTimeout(ready, 3000);
   const priority = [0,1,2,3,4,5, BRAND_FRAMES, BRAND_FRAMES+1, BRAND_FRAMES+2];
-  await Promise.all(priority.map(loadFrame));
-  drawFrame(0);
-
-  introProgress(loadedCount / 20);
-
   let i = 6;
   function loadBatch(){
     const batchEnd = Math.min(i + 10, TOTAL_FRAMES);
@@ -102,10 +102,9 @@ async function initSequence(){
       if(i < TOTAL_FRAMES) (window.requestIdleCallback ? requestIdleCallback(loadBatch) : setTimeout(loadBatch, 50));
     });
   }
-  loadBatch();
+  const first = priority.map((n) => loadFrame(n).then(() => introProgress(loadedCount / 20)));
+  Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, 3000))]).then(loadBatch);
 
-  const ready = () => introFinish();
-  const watchdog = setTimeout(ready, 4500);
   const check = setInterval(() => {
     if(loadedCount >= 20){ clearInterval(check); clearTimeout(watchdog); ready(); }
   }, 100);
