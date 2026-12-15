@@ -2,3 +2,10 @@ _reference/
 .claude/
 node_modules/
 *.log
+
+# full-size source images (web copies live in assets/images/art)
+/images/
+
+# personal scripts, not part of the site
+Worm_gpt.py
+*.py

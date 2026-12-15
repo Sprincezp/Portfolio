@@ -48,7 +48,7 @@ function drawFrame(index){
   // comfortable size instead of an extreme edge-to-edge zoom; the feathered
   // vignette (see CSS) blends the resulting margin into the backdrop.
   let dw, dh, dx, dy;
-  if(ir > cr){ dh = ch * 0.60; dw = ch * 0.60 * ir; dx = (cw - dw) / 2; dy = (ch - dh) / 2; }
+  if(ir > cr){ dh = ch * 0.55; dw = ch * 0.55 * ir; dx = (cw - dw) / 2; dy = (ch - dh) / 2; }
   else{ dw = cw; dh = cw / ir; dx = 0; dy = (ch - dh) / 2; }
   ctx.clearRect(0,0,cw,ch);
   ctx.drawImage(img, dx, dy, dw, dh);
@@ -272,3 +272,262 @@ initTheme();
 initSequence();
 initReveals();
 initMagnetic();
+
+/* ---------------- Redesign: dossier, showcase, lab, services, process, finale ---------------- */
+function initRedesign(){
+  /* 01 — carved PRINCE: split into letters, rise in, orange fill scrubs with scroll */
+  const word = document.querySelector('.carved-word');
+  if(word){
+    const text = word.textContent;
+    word.innerHTML = [...text].map(c => `<span class="ch">${c}</span>`).join('');
+    if(!prefersReduced){
+      gsap.from(word.querySelectorAll('.ch'), {
+        yPercent:110, rotate:8, opacity:0, stagger:.06, duration:1.1, ease:'power4.out',
+        scrollTrigger:{ trigger:word, start:'top 85%' }
+      });
+    }
+    gsap.fromTo(word, { '--fill':'0%' }, {
+      '--fill':'100%', ease:'none',
+      scrollTrigger:{ trigger:'.dossier', start:'top 60%', end:'40% 40%', scrub:.8 }
+    });
+  }
+
+  /* dossier collage: each card drifts at its own depth */
+  if(!prefersReduced){
+    gsap.utils.toArray('.dossier-board [data-depth]').forEach((el) => {
+      const d = parseFloat(el.dataset.depth) || 0;
+      gsap.to(el, { yPercent: d * -120, ease:'none',
+        scrollTrigger:{ trigger:'.dossier-board', start:'top bottom', end:'bottom top', scrub:true } });
+    });
+    gsap.from('.dossier-board > *', {
+      opacity:0, y:80, scale:.92, stagger:.09, duration:1.1, ease:'power3.out',
+      scrollTrigger:{ trigger:'.dossier-board', start:'top 75%' }
+    });
+  }
+
+  /* 02 — bento cards rise in */
+  gsap.utils.toArray('.bento-card').forEach((el, i) => {
+    gsap.fromTo(el, { opacity:0, y: prefersReduced ? 0 : 60 }, {
+      opacity:1, y:0, duration:1, delay:(i % 3) * .08, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 90%' }
+    });
+  });
+
+  /* 03 — pinned horizontal showcase (desktop only) */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px) and (min-height: 561px)', () => {
+    const pin = document.querySelector('.showcase-pin');
+    const track = document.querySelector('.showcase-track');
+    if(!pin || !track) return;
+    const bar = document.querySelector('.sc-bar');
+    const cur = document.querySelector('.sc-current');
+    const panels = gsap.utils.toArray('.sc-panel');
+    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    const tween = gsap.to(track, {
+      x: () => -dist(), ease:'none',
+      scrollTrigger:{
+        trigger:pin, pin:true, scrub:.8, start:'top top', end: () => '+=' + dist(),
+        invalidateOnRefresh:true, anticipatePin:1, refreshPriority:-1,
+        onUpdate:(self) => {
+          if(bar) bar.style.transform = `scaleX(${self.progress})`;
+          if(cur){
+            const mid = window.innerWidth / 2;
+            let idx = 0;
+            panels.forEach((p, i) => { if(p.getBoundingClientRect().left < mid) idx = i; });
+            cur.textContent = String(idx + 1).padStart(2, '0');
+          }
+        }
+      }
+    });
+    panels.forEach((p) => {
+      const ghost = p.querySelector('.sc-ghost');
+      if(ghost) gsap.fromTo(ghost, { xPercent:40 }, { xPercent:-40, ease:'none',
+        scrollTrigger:{ trigger:p, containerAnimation:tween, start:'left right', end:'right left', scrub:true } });
+    });
+  });
+
+  /* 04 — lab: columns drift at different speeds */
+  if(!prefersReduced){
+    gsap.utils.toArray('.lab-item[data-speed]').forEach((el) => {
+      const s = parseFloat(el.dataset.speed) || 1;
+      gsap.fromTo(el, { y: (s - 1) * 300 }, { y: (1 - s) * 300, ease:'none',
+        scrollTrigger:{ trigger:'.lab-grid', start:'top bottom', end:'bottom top', scrub:true } });
+    });
+    gsap.fromTo('.lab-word', { xPercent:-62 }, { xPercent:-38, ease:'none',
+      scrollTrigger:{ trigger:'.lab', start:'top bottom', end:'bottom top', scrub:true } });
+  }
+
+  /* 05 — sticker sheet slaps in */
+  gsap.from('.sheet', { rotate:-6, y:100, opacity:0, duration:1.2, ease:'power3.out',
+    scrollTrigger:{ trigger:'.sheet', start:'top 85%' } });
+
+  /* 06 — services: image follows the cursor over each row */
+  const float = document.querySelector('.svc-float');
+  if(float && !isTouch){
+    const img = float.querySelector('img');
+    const xTo = gsap.quickTo(float, 'x', { duration:.6, ease:'power3' });
+    const yTo = gsap.quickTo(float, 'y', { duration:.6, ease:'power3' });
+    document.querySelectorAll('.svc').forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        const src = row.dataset.img;
+        if(src && img.getAttribute('src') !== src){
+          img.style.display = '';
+          img.onerror = () => { img.style.display = 'none'; };
+          img.src = src;
+        }
+        gsap.to(float, { opacity:1, scale:1, rotate:-4, duration:.5, ease:'power3.out' });
+      });
+      row.addEventListener('mouseleave', () => gsap.to(float, { opacity:0, scale:.6, rotate:0, duration:.4 }));
+      row.addEventListener('mousemove', (e) => { xTo(e.clientX + 40); yTo(e.clientY); });
+    });
+  }
+  gsap.utils.toArray('.svc').forEach((el) => {
+    gsap.fromTo(el, { opacity:0, x: prefersReduced ? 0 : -60 }, { opacity:1, x:0, duration:1, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 90%' } });
+  });
+
+  /* 07 — stacking process cards shrink slightly as the next one lands */
+  if(!prefersReduced){
+    const cards = gsap.utils.toArray('.pcard');
+    cards.forEach((card, i) => {
+      if(i === cards.length - 1) return;
+      gsap.to(card, { scale:.94, filter:'brightness(.75)', ease:'none',
+        scrollTrigger:{ trigger:cards[i + 1], start:'top 85%', end:'top 30%', scrub:true } });
+    });
+  }
+
+  /* 08 — finale headline lines rise */
+  if(!prefersReduced){
+    gsap.from('.finale-title .fl', { yPercent:60, opacity:0, stagger:.12, duration:1.1, ease:'power4.out',
+      scrollTrigger:{ trigger:'.finale-title', start:'top 85%' } });
+    gsap.fromTo('.finale-bg', { scale:1.15 }, { scale:1, ease:'none',
+      scrollTrigger:{ trigger:'#contact', start:'top bottom', end:'bottom bottom', scrub:true } });
+  }
+
+  const resort = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
+  window.addEventListener('load', resort);
+  setTimeout(resort, 1500);
+}
+initRedesign();
+
+/* ---------------- Motion layer: progress, word reveals, velocity tickers, spotlight ---------------- */
+function initMotionLayer(){
+  /* top scroll progress */
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  gsap.to(bar, { scaleX:1, ease:'none', scrollTrigger:{ start:0, end:'max', scrub:.3 } });
+
+  /* word-mask reveal on the big poster headings (keeps <em>/<br>, readable by screen readers) */
+  const heads = document.querySelectorAll('.split-head h2, .sc-intro h2, .proc-side h2, .sheet-head h2, .sc-outro p');
+  heads.forEach((h) => {
+    if(h.dataset.splitDone) return;
+    h.dataset.splitDone = '1';
+    h.setAttribute('aria-label', h.innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim());
+    const frag = document.createDocumentFragment();
+    [...h.childNodes].forEach((n) => {
+      if(n.nodeType === 3){
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden','true');
+          const wi = document.createElement('span'); wi.className = 'wi'; wi.textContent = part;
+          w.appendChild(wi); frag.appendChild(w);
+        });
+      } else if(n.nodeName === 'BR'){
+        frag.appendChild(n.cloneNode());
+      } else {
+        const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden','true');
+        const wi = document.createElement('span'); wi.className = 'wi'; wi.appendChild(n.cloneNode(true));
+        w.appendChild(wi); frag.appendChild(w);
+      }
+    });
+    h.textContent = ''; h.appendChild(frag);
+    gsap.killTweensOf(h); gsap.set(h, { opacity:1, y:0 });
+    if(prefersReduced) return;
+    gsap.from(h.querySelectorAll('.wi'), {
+      yPercent:115, rotate:4, duration:1.1, ease:'power4.out', stagger:.07,
+      scrollTrigger:{ trigger:h, start:'top 85%' }
+    });
+  });
+
+  if(prefersReduced) return;
+
+  /* tickers: speed up / reverse / lean with scroll velocity */
+  const bands = gsap.utils.toArray('.ticker-band');
+  const anims = bands.map((b) => b.querySelector('.ticker-track').getAnimations()[0]).filter(Boolean);
+  const base = bands.map((b) => gsap.getProperty(b, 'rotate') || 0);
+  let settle;
+  ScrollTrigger.create({
+    start:0, end:'max',
+    onUpdate:(self) => {
+      const v = self.getVelocity();
+      const rate = gsap.utils.clamp(-6, 6, 1 + v / 450);
+      anims.forEach((a) => { a.playbackRate = Math.abs(rate) < 1 ? (rate < 0 ? -1 : 1) : rate; });
+      const skew = gsap.utils.clamp(-6, 6, v / -260);
+      bands.forEach((b) => gsap.to(b, { skewY:skew, duration:.4, ease:'power2.out', overwrite:'auto' }));
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        anims.forEach((a) => { a.playbackRate = 1; });
+        bands.forEach((b) => gsap.to(b, { skewY:0, duration:.8, ease:'elastic.out(1,.5)' }));
+      }, 160);
+    }
+  });
+
+  /* image clip-path reveals */
+  gsap.utils.toArray('.lab-item, .bento-card.img-slot, .d-desk, .d-studio').forEach((el) => {
+    gsap.fromTo(el, { clipPath:'inset(100% 0% 0% 0%)' }, {
+      clipPath:'inset(0% 0% 0% 0%)', duration:1.3, ease:'power4.inOut',
+      scrollTrigger:{ trigger:el, start:'top 88%' }
+    });
+  });
+
+  /* tool stickers pop in */
+  gsap.from('.sticker-cloud li', {
+    scale:0, rotate:() => gsap.utils.random(-30, 30), duration:.9, ease:'elastic.out(1,.5)', stagger:.06,
+    clearProps:'transform', scrollTrigger:{ trigger:'.sticker-cloud', start:'top 88%' }
+  });
+
+  /* process numbers count with a flick */
+  gsap.utils.toArray('.pc-n').forEach((n) => {
+    gsap.from(n, { yPercent:60, opacity:0, duration:.9, ease:'power3.out', scrollTrigger:{ trigger:n, start:'top 85%' } });
+  });
+
+  if(isTouch) return;
+
+  /* bento spotlight + tilt */
+  document.querySelectorAll('.bento-card:not(.b-tools)').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (x * 100) + '%');
+      card.style.setProperty('--my', (y * 100) + '%');
+      gsap.to(card, { rotateY:(x - .5) * 8, rotateX:(.5 - y) * 8, transformPerspective:900, duration:.5, ease:'power2.out' });
+    });
+    card.addEventListener('mouseleave', () => gsap.to(card, { rotateX:0, rotateY:0, duration:.8, ease:'elastic.out(1,.5)' }));
+  });
+
+  /* magnetic pills */
+  document.querySelectorAll('.sheet-cta, .sc-gh, .sc-copy a.vlink').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      gsap.to(el, { x:(e.clientX - r.left - r.width/2) * .3, y:(e.clientY - r.top - r.height/2) * .4, duration:.4, ease:'power2.out' });
+    });
+    el.addEventListener('mouseleave', () => gsap.to(el, { x:0, y:0, duration:.6, ease:'elastic.out(1,.4)' }));
+  });
+}
+initMotionLayer();
+
+/* manifesto banner: scale-settle on scroll + one gold shine pass */
+(function(){
+  const m = document.querySelector('.manifesto');
+  if(!m) return;
+  ScrollTrigger.create({ trigger:m, start:'top 80%', once:true, onEnter:() => m.classList.add('shine') });
+  if(prefersReduced) return;
+  gsap.fromTo(m, { clipPath:'inset(12% 8% 12% 8% round 22px)', opacity:.4 }, {
+    clipPath:'inset(0% 0% 0% 0% round 22px)', opacity:1, ease:'power3.out', duration:1.4,
+    scrollTrigger:{ trigger:m, start:'top 85%' }
+  });
+  gsap.fromTo(m.querySelector('img'), { scale:1.12 }, { scale:1, ease:'none',
+    scrollTrigger:{ trigger:m, start:'top bottom', end:'bottom top', scrub:true } });
+})();
